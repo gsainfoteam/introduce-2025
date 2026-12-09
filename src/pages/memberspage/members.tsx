@@ -22,6 +22,31 @@ const Section = ({ title, members }: { title: string; members: Member[] }) => {
   );
 };
 
+const CompactSection = ({
+  title,
+  members,
+}: {
+  title: string;
+  members: Member[];
+}) => {
+  if (members.length === 0) return null;
+  return (
+    <section className="content my-8">
+      <div className="flex flex-col items-center">
+        <H4>{title}</H4>
+        <p className="mt-1 text-sm text-grey-light">{members.length}</p>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-6 max-w-[760px] mx-auto">
+        {members.map((member) => (
+          <MemberCard key={member.id} member={member} compact />
+        ))}
+      </div>
+    </section>
+  );
+};
+
+const byYearDesc = (a: Member, b: Member) => b.year - a.year;
+
 const Members = () => {
   const activeMembers = members.filter((m) => m.status === "ACTIVE");
   const teamLeaders = activeMembers.filter((member) =>
@@ -30,6 +55,13 @@ const Members = () => {
   const deputyTeamLeaders = activeMembers.filter((member) =>
     DEPUTY_TEAM_LEADER_IDS.includes(member.id),
   );
+
+  const graduatedMembers = members
+    .filter((m) => m.status === "GRADUATED")
+    .sort(byYearDesc);
+  const inactiveMembers = members
+    .filter((m) => m.status === "INACTIVE")
+    .sort(byYearDesc);
 
   const sortedLeaders = [...teamLeaders].sort((a, b) => {
     const priorityA = TEAM_LEADER_IDS.indexOf(a.id);
@@ -110,6 +142,14 @@ const Members = () => {
               />
             );
           })}
+          <CompactSection
+            title={t("membersPage.graduated")}
+            members={graduatedMembers}
+          />
+          <CompactSection
+            title={t("membersPage.inactive")}
+            members={inactiveMembers}
+          />
         </div>
       </div>
       <Footer mode="light" />

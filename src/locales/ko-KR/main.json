@@ -137,7 +137,9 @@
   "membersPage": {
     "title": "멤버",
     "teamLeaders": "팀장",
-    "deputyTeamLeaders": "부팀장"
+    "deputyTeamLeaders": "부팀장",
+    "graduated": "졸업생",
+    "inactive": "비활동 멤버"
   },
   "projectsPage": {
     "title": "프로젝트",

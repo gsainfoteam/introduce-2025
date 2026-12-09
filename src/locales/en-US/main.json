@@ -137,7 +137,9 @@
   "membersPage": {
     "title": "Members",
     "teamLeaders": "Team Leaders",
-    "deputyTeamLeaders": "Deputy Team Leaders"
+    "deputyTeamLeaders": "Deputy Team Leaders",
+    "graduated": "Alumni",
+    "inactive": "Inactive Members"
   },
   "projectsPage": {
     "title": "Projects",
