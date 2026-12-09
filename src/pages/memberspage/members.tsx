@@ -34,7 +34,6 @@ const CompactSection = ({
     <section className="content my-8">
       <div className="flex flex-col items-center">
         <H4>{title}</H4>
-        <p className="mt-1 text-sm text-grey-light">{members.length}</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-6 max-w-[760px] mx-auto">
         {members.map((member) => (
