@@ -6,6 +6,12 @@ import { Member, Role } from "../../store/members";
 import Modal from "./modal.tsx";
 import { roleLabels, roleStyles } from "./roles.ts";
 
+const MilitaryBadge = () => (
+  <span role="img" aria-label="군복무 중" title="군복무 중" className="ml-1.5">
+    🪖
+  </span>
+);
+
 const MemberCard = ({
   member,
   className,
@@ -60,6 +66,7 @@ const MemberCard = ({
           <div className="min-w-0 flex-1">
             <div className="font-bold font-gangwon-edu-power text-gray-900 truncate">
               {displayName}
+              {member.militaryService && <MilitaryBadge />}
             </div>
             <div className="flex flex-wrap gap-1 mt-1">
               {member.roles
@@ -130,6 +137,7 @@ const MemberCard = ({
           <div className="space-y-4">
             <h2 className="text-2xl font-bold font-gangwon-edu-power text-gray-900">
               {displayName}
+              {member.militaryService && <MilitaryBadge />}
             </h2>
             <div className="flex flex-wrap gap-2">
               {member.roles
